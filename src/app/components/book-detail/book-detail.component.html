@@ -1,0 +1,13 @@
+<h2>Book Details</h2>
+
+<div *ngIf="bookDetails; else notFound">
+  <h3>{{ bookDetails.title }}</h3>
+  <p><strong>Author:</strong> {{ bookDetails.author.name }}</p>
+  <p><strong>Year:</strong> {{ bookDetails.year }}</p>
+  <a routerLink="/library">← Back to Library</a>
+</div>
+
+<ng-template #notFound>
+  <p>Book not found!</p>
+  <a routerLink="/library">← Back to Library</a>
+</ng-template>

@@ -1,0 +1,30 @@
+<h2>My Library</h2>
+
+<button (click)="toggleBooks()">
+  {{ showBooks ? 'Hide' : 'Show' }} Books
+</button>
+
+<h3>Add a new book</h3>
+<form (ngSubmit)="addBook()" #bookForm="ngForm">
+  <input type="text" placeholder="Title" name="title" [(ngModel)]="newTitle" required />
+  
+  <select name="author" [(ngModel)]="selectedAuthorId">
+    <option *ngFor="let a of authors" [value]="a.id">{{ a.name }}</option>
+  </select>
+
+  <input type="number" placeholder="Year" name="year" [(ngModel)]="newYear" required />
+  
+  <button type="submit" [disabled]="!bookForm.form.valid">Add Book</button>
+</form>
+
+<hr />
+
+<ul *ngIf="showBooks">
+  <li *ngFor="let book of books">
+    <strong>
+      <a [routerLink]="['/book', book.title]">{{ book.title }}</a>  <!-- ← ADDED LINK -->
+    </strong> ({{ book.year }})<br>
+    Author: {{ book.author.name }}
+    <button (click)="deleteBook(book.id)" style="margin-left: 1rem;">×</button>
+  </li>
+</ul>
